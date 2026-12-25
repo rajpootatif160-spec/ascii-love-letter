@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="A love letter written in glowing ASCII — a sealed envelope opens, the words appear, and a rose blooms." />
+  <title>Love Letter</title>
+  <meta property="og:title" content="Love Letter" />
+  <meta property="og:description" content="A love letter written in glowing ASCII — a sealed envelope opens, the words appear, and a rose blooms." />
+  <meta property="og:image" content="https://rajpootatif160-spec.github.io/ascii-love-letter/og.jpg" />
+  <meta property="og:url" content="https://rajpootatif160-spec.github.io/ascii-love-letter/" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage" aria-label="ASCII love letter animation"></canvas>
+
+    <header id="caption" class="caption" hidden></header>
+
+    <div id="hud" class="hud" hidden>
+      <div class="hud-kicker" id="hud-kicker">letter.py · 2026</div>
+      <div class="hud-row"><span>letter</span> <strong id="hud-state">sealed</strong></div>
+      <div class="hud-row"><span>letters</span> <strong id="hud-count">0</strong></div>
+      <div class="hud-bar">
+        <span class="hud-file" id="hud-file">py letter.py</span>
+        <span class="hud-run"><i></i> running · <b id="hud-fps">60</b> fps</span>
+      </div>
+    </div>
+
+    <section id="codepane" class="codepane" aria-hidden="true">
+      <div class="code-scroll" id="code-scroll"></div>
+      <div class="code-live" id="code-live" hidden></div>
+    </section>
+
+    <nav id="controls" class="pill" aria-label="Animation controls">
+      <button type="button" data-scene="1" id="btn-scene1">3D Rose</button>
+      <button type="button" data-scene="2" id="btn-scene2">Golden Letter</button>
+      <span class="pill-sep" aria-hidden="true"></span>
+      <button type="button" id="btn-replay">Replay</button>
+      <button type="button" id="btn-customize">Customize</button>
+    </nav>
+
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-card" role="dialog" aria-labelledby="sheet-title" aria-modal="true">
+        <div class="sheet-head">
+          <h2 id="sheet-title">Write the letter</h2>
+          <button type="button" class="icon-btn" id="btn-close" aria-label="Close">×</button>
+        </div>
+        <label>
+          Letter
+          <textarea id="input-msg" rows="5" maxlength="320" spellcheck="true"></textarea>
+        </label>
+        <label>
+          Caption <span class="optional">optional</span>
+          <input id="input-caption" type="text" maxlength="80" />
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="primary" id="btn-apply">Replay with this letter</button>
+          <button type="button" id="btn-share">Copy Share Link</button>
+        </div>
+        <p class="sheet-note" id="share-note">The link opens the animation with your words, without this editor.</p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden>Link copied</div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
